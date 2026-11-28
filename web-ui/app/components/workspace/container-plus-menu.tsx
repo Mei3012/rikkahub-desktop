@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Folder, FolderOpen, FolderSearch, MessageSquare, Pencil, Plus, Trash2, TriangleAlert } from "lucide-react";
+import { Folder, FolderKanban, FolderOpen, FolderSearch, MessageSquare, Pencil, Trash2, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "~/components/ui/button";
@@ -22,13 +22,19 @@ import {
 } from "~/components/ui/dropdown-menu";
 import { Input } from "~/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
+import { cn } from "~/lib/utils";
 import { confirmDialog } from "~/stores/confirm-store";
 import {
   CreateFolderWorkspaceDialog,
   WorkspaceTrustDialog,
 } from "~/components/workspace/workspace-create-dialogs";
 import api from "~/services/api";
-import { CHAT_CONTAINER, useContainerTabsStore, type ContainerKey } from "~/stores/container-tabs-store";
+import {
+  CHAT_CONTAINER,
+  markExplicitChatMode,
+  useContainerTabsStore,
+  type ContainerKey,
+} from "~/stores/container-tabs-store";
 import { useWorkspaceStore } from "~/stores/workspace-store";
 import type { WorkspaceDto } from "~/types";
 
@@ -52,6 +58,7 @@ export function ContainerPlusMenu() {
   const workspaces = useWorkspaceStore((state) => state.workspaces);
   const refresh = useWorkspaceStore((state) => state.refresh);
   const activeTab = useContainerTabsStore((state) => state.activeTab);
+  const activeWorkspace = workspaces.find((workspace) => workspace.id === activeTab);
   const [folderDialogOpen, setFolderDialogOpen] = React.useState(false);
   // 信任门目标 + 拒绝语义:创建流拒绝=删除记录;重开已有未信任工作区拒绝=仅关门。
   const [trustTarget, setTrustTarget] = React.useState<{ workspace: WorkspaceDto; fromCreate: boolean } | null>(null);
@@ -66,6 +73,7 @@ export function ContainerPlusMenu() {
     try {
       const res = await api.post<{ workspace: WorkspaceDto }>("workspaces", { type: "managed" });
       await refresh();
+      markExplicitChatMode(false);
       useContainerTabsStore.getState().openContainer(res.workspace.id);
       navigate("/");
     } catch (err) {
@@ -80,6 +88,7 @@ export function ContainerPlusMenu() {
         setTrustTarget({ workspace, fromCreate: false });
         return;
       }
+      markExplicitChatMode(false);
       useContainerTabsStore.getState().openContainer(workspace.id);
       navigateToContainer(workspace.id, navigate);
     },
@@ -118,6 +127,7 @@ export function ContainerPlusMenu() {
   );
 
   const openChatContainer = React.useCallback(() => {
+    markExplicitChatMode(true);
     useContainerTabsStore.getState().openContainer(CHAT_CONTAINER);
     navigateToContainer(CHAT_CONTAINER, navigate);
   }, [navigate]);
@@ -170,15 +180,27 @@ export function ContainerPlusMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
+          <Button
             type="button"
-            aria-label={t("workspace.tabs.new_container")}
-            className="mb-[5px] flex size-7 shrink-0 items-center justify-center rounded-full text-[var(--ds-icon)] transition-colors duration-150 hover:bg-[var(--ds-on-surface)] hover:text-foreground"
+            variant="ghost"
+            size="icon"
+            aria-label={t("workspace.tabs.open_workspace")}
+            title={
+              activeWorkspace
+                ? `${t("workspace.tabs.open_workspace")}: ${activeWorkspace.name}`
+                : t("workspace.tabs.open_workspace_hint")
+            }
+            className={cn(
+              "toolbar-btn size-8 rounded-full",
+              activeWorkspace
+                ? "bg-[var(--ds-pill-bg)] text-[var(--ds-brand-primary)] hover:opacity-90"
+                : "text-[var(--ds-icon)] hover:text-foreground",
+            )}
           >
-            <Plus className="size-[18px]" strokeWidth={1.75} />
-          </button>
+            <FolderKanban className="size-4" strokeWidth={1.75} />
+          </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-64">
+        <DropdownMenuContent side="top" align="start" className="w-64">
           {/* R7:已有工作区列表——点击激活;行尾悬浮出重命名/删除(阻断 item 选中) */}
           {workspaces.length > 0 ? (
             <>
@@ -368,6 +390,7 @@ export function ContainerPlusMenu() {
         }}
         onDeclinedDelete={trustTarget?.fromCreate ?? false}
         onTrusted={(workspace) => {
+          markExplicitChatMode(false);
           useContainerTabsStore.getState().openContainer(workspace.id);
           navigateToContainer(workspace.id, navigate);
         }}

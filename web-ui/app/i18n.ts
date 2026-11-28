@@ -9,6 +9,12 @@ import enUSMarkdown from "./locales/en-US/markdown.json";
 import enUSMessage from "./locales/en-US/message.json";
 import enUSPage from "./locales/en-US/page.json";
 import enUSSettings from "./locales/en-US/settings.json";
+import viVNCommon from "./locales/vi-VN/common.json";
+import viVNInput from "./locales/vi-VN/input.json";
+import viVNMarkdown from "./locales/vi-VN/markdown.json";
+import viVNMessage from "./locales/vi-VN/message.json";
+import viVNPage from "./locales/vi-VN/page.json";
+import viVNSettings from "./locales/vi-VN/settings.json";
 import zhCNCommon from "./locales/zh-CN/common.json";
 import zhCNInput from "./locales/zh-CN/input.json";
 import zhCNMarkdown from "./locales/zh-CN/markdown.json";
@@ -16,9 +22,27 @@ import zhCNMessage from "./locales/zh-CN/message.json";
 import zhCNPage from "./locales/zh-CN/page.json";
 import zhCNSettings from "./locales/zh-CN/settings.json";
 
-const SUPPORTED_LANGUAGES = ["zh-CN", "en-US"] as const;
+export const SUPPORTED_LANGUAGES = ["zh-CN", "en-US", "vi-VN"] as const;
+export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
-function getInitialLanguage(): (typeof SUPPORTED_LANGUAGES)[number] {
+export const LANGUAGE_OPTIONS: ReadonlyArray<{ value: SupportedLanguage; label: string }> = [
+  { value: "zh-CN", label: "简体中文" },
+  { value: "en-US", label: "English" },
+  { value: "vi-VN", label: "Tiếng Việt" },
+];
+
+function isSupportedLanguage(value: unknown): value is SupportedLanguage {
+  return value === "zh-CN" || value === "en-US" || value === "vi-VN";
+}
+
+export function resolveSupportedLanguage(language: string | undefined | null): SupportedLanguage {
+  const normalized = (language ?? "").toLowerCase();
+  if (normalized.startsWith("zh")) return "zh-CN";
+  if (normalized.startsWith("vi")) return "vi-VN";
+  return "en-US";
+}
+
+function getInitialLanguage(): SupportedLanguage {
   if (typeof window === "undefined") {
     return "zh-CN";
   }
@@ -26,19 +50,18 @@ function getInitialLanguage(): (typeof SUPPORTED_LANGUAGES)[number] {
   // 专题8:语言的权威存储在后端 displaySetting.language(root.tsx 负责快照跟随与
   // 用户切换时的上报)。首帧从 settings 镜像同步取上次会话的权威值,避免语言闪动。
   const fromMirror = readSettingsMirror()?.displaySetting?.language;
-  if (fromMirror === "zh-CN" || fromMirror === "en-US") {
+  if (isSupportedLanguage(fromMirror)) {
     return fromMirror;
   }
 
   // 旧版把语言直接存 localStorage("lang",按 origin 隔离,改端口即丢)。留作迁移
   // 兜底:root.tsx 在后端尚无记录时会把当前生效语言上报,此后镜像分支接管。
   const fromStorage = window.localStorage.getItem("lang");
-  if (fromStorage === "zh-CN" || fromStorage === "en-US") {
+  if (isSupportedLanguage(fromStorage)) {
     return fromStorage;
   }
 
-  const browserLanguage = window.navigator.language;
-  return browserLanguage.startsWith("zh") ? "zh-CN" : "en-US";
+  return resolveSupportedLanguage(window.navigator.language);
 }
 
 void i18n.use(initReactI18next).init({
@@ -58,6 +81,14 @@ void i18n.use(initReactI18next).init({
       message: enUSMessage,
       page: enUSPage,
       settings: enUSSettings,
+    },
+    "vi-VN": {
+      common: viVNCommon,
+      input: viVNInput,
+      markdown: viVNMarkdown,
+      message: viVNMessage,
+      page: viVNPage,
+      settings: viVNSettings,
     },
   },
   lng: getInitialLanguage(),

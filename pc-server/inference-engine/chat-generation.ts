@@ -81,7 +81,7 @@ export async function callProvider(
   // claude/google 不走 OpenAI assistant 序列化，一律保持 true。
   const includeHistoryReasoning =
     providerItem.type === "openai" ? providerItem.includeHistoryReasoning !== false : true;
-  const messagesForApi = conversationMessagesForApi(conversation, assistant, includeHistoryReasoning);
+  const messagesForApi = conversationMessagesForApi(conversation, assistant, includeHistoryReasoning, picked.model);
   // 动态头取值依据(仅 Copilot 的 X-Initiator/Copilot-Vision-Request 消费)。
   const shapingContext = {
     lastMessageRole: messagesForApi[messagesForApi.length - 1]?.role,
@@ -184,7 +184,7 @@ export async function callProvider(
   if (providerItem.useResponseApi) {
     const functionTools = supportsAbility(picked.model, "TOOL") ? conversationFunctionTools(assistant, picked.model) : [];
     const builtInTools = responseApiBuiltInTools(picked.model);
-    const systemContent = conversationResponseApiInstructions(conversation, assistant);
+    const systemContent = conversationResponseApiInstructions(conversation, assistant, picked.model);
     const reasoning = responseApiReasoningForProvider(providerItem, picked.model, assistant.reasoningLevel);
     const include = responseApiIncludeForProvider(providerItem, picked.model);
     body = {
@@ -259,6 +259,7 @@ export async function callProviderStreaming(
     // 对齐 e63d017：OpenAI 类型 provider 才尊重 includeHistoryReasoning 选项；
     // 默认 true，仅当用户显式关闭时才不回传历史 reasoning_content。
     providerItem.type === "openai" ? providerItem.includeHistoryReasoning !== false : true,
+    picked.model,
   );
   const tools = supportsAbility(picked.model, "TOOL") ? conversationFunctionTools(assistant, picked.model) : [];
   // 动态头取值依据(仅 Copilot 的 X-Initiator/Copilot-Vision-Request 消费)。
@@ -301,7 +302,7 @@ export async function callProviderStreaming(
       ...tools.map(responseApiFunctionTool),
       ...responseApiBuiltInTools(picked.model),
     ];
-    const systemContent = conversationResponseApiInstructions(conversation, assistant);
+    const systemContent = conversationResponseApiInstructions(conversation, assistant, picked.model);
     const reasoning = responseApiReasoningForProvider(providerItem, picked.model, assistant.reasoningLevel);
     const include = responseApiIncludeForProvider(providerItem, picked.model);
     const body = applyCustomBody(shaped({

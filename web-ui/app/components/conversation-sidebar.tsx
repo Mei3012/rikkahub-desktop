@@ -29,6 +29,7 @@ import { Link } from "react-router";
 import { SettingsLink } from "~/components/settings/settings-link";
 import { useTranslation } from "react-i18next";
 
+import { LANGUAGE_OPTIONS, resolveSupportedLanguage } from "~/i18n";
 import { InfiniteScrollArea } from "~/components/extended/infinite-scroll-area";
 import { AvatarCropper } from "~/components/avatar-cropper";
 import { RenameConversationDialog } from "~/components/rename-conversation-dialog";
@@ -130,17 +131,12 @@ const COLOR_THEME_OPTIONS: Array<{
   },
 ];
 
-const LANGUAGE_OPTIONS = [
-  { value: "zh-CN", label: "简体中文" },
-  { value: "en-US", label: "English" },
-] as const;
-
 type ConversationListItem =
   | { type: "pinned-header" }
   | { type: "date-header"; date: string; label: string }
   | { type: "item"; conversation: ConversationListDto };
 
-function getDateLabel(date: dayjs.Dayjs, t: TFunction): string {
+function getDateLabel(date: dayjs.Dayjs, t: TFunction, locale?: string): string {
   const today = dayjs().startOf("day");
   const yesterday = today.subtract(1, "day");
 
@@ -149,7 +145,7 @@ function getDateLabel(date: dayjs.Dayjs, t: TFunction): string {
 
   const native = date.toDate();
   const sameYear = date.year() === today.year();
-  const formatter = new Intl.DateTimeFormat(undefined, {
+  const formatter = new Intl.DateTimeFormat(locale || undefined, {
     month: "short",
     day: "numeric",
     ...(sameYear ? {} : { year: "numeric" }),
@@ -160,6 +156,7 @@ function getDateLabel(date: dayjs.Dayjs, t: TFunction): string {
 function groupConversations(
   conversations: ConversationListDto[],
   t: TFunction,
+  locale?: string,
 ): ConversationListItem[] {
   const items: ConversationListItem[] = [];
   const pinned = conversations.filter((c) => c.isPinned);
@@ -177,7 +174,7 @@ function groupConversations(
     const date = dayjs(c.updateAt).startOf("day");
     const dateKey = date.format("YYYY-MM-DD");
     if (dateKey !== lastDate) {
-      items.push({ type: "date-header", date: dateKey, label: getDateLabel(date, t) });
+      items.push({ type: "date-header", date: dateKey, label: getDateLabel(date, t, locale) });
       lastDate = dateKey;
     }
     items.push({ type: "item", conversation: c });
@@ -535,8 +532,8 @@ const ConversationListRow = React.memo(
   },
 );
 
-function resolveLanguage(language: string): (typeof LANGUAGE_OPTIONS)[number]["value"] {
-  return language.startsWith("zh") ? "zh-CN" : "en-US";
+function resolveLanguage(language: string) {
+  return resolveSupportedLanguage(language);
 }
 
 // 明暗切换(前端重构A1):自主副标题卡迁入侧栏底部,与主题色入口相邻。
@@ -720,8 +717,8 @@ export const ConversationSidebar = React.memo(
     );
 
     const groupedItems = React.useMemo(
-      () => groupConversations(conversations, t),
-      [conversations, i18n.resolvedLanguage, t],
+      () => groupConversations(conversations, t, i18n.resolvedLanguage ?? i18n.language),
+      [conversations, i18n.language, i18n.resolvedLanguage, t],
     );
 
     const filteredAssistants = React.useMemo(() => {

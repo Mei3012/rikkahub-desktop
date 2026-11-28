@@ -1,6 +1,7 @@
 import * as React from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { FileUp, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 import { Button } from "~/components/ui/button";
 import {
@@ -184,6 +185,7 @@ export function ModelEditDialog({
         tools: normalizeBuiltInToolList(initialModel.tools),
         customHeaders: toArray<CustomHeader>(initialModel.customHeaders),
         customBodies: toArray<CustomBody>(initialModel.customBodies),
+        systemPrompt: typeof initialModel.systemPrompt === "string" ? initialModel.systemPrompt : "",
       });
       setDisplayNameDirty((initialModel.displayName ?? "").trim().length > 0);
       setTab(TAB_BASIC);
@@ -232,7 +234,9 @@ export function ModelEditDialog({
       return;
     }
 
-    onSave({
+    const systemPromptRaw = typeof draft.systemPrompt === "string" ? draft.systemPrompt : "";
+    const normalizedSystemPrompt = systemPromptRaw.trim() ? systemPromptRaw : undefined;
+    const savedModel: ProviderModel = {
       ...draft,
       modelId,
       displayName,
@@ -248,7 +252,14 @@ export function ModelEditDialog({
         key: (body.key ?? "").trim(),
         value: body.value,
       })),
-    });
+    };
+    if (normalizedSystemPrompt !== undefined) {
+      savedModel.systemPrompt = normalizedSystemPrompt;
+    } else {
+      delete savedModel.systemPrompt;
+    }
+
+    onSave(savedModel);
     onOpenChange(false);
   };
 
@@ -306,9 +317,12 @@ export function ModelEditDialog({
             )}
             {tab === TAB_ADVANCED && (
               <AdvancedTab
+                isChat={isChat}
+                systemPrompt={typeof draft.systemPrompt === "string" ? draft.systemPrompt : ""}
                 headers={toArray<CustomHeader>(draft.customHeaders)}
                 bodies={toArray<CustomBody>(draft.customBodies)}
                 providerOverwrite={draft.providerOverwrite ?? null}
+                onSystemPromptChange={(value) => update("systemPrompt", value)}
                 onHeadersChange={(headers) => update("customHeaders", headers)}
                 onBodiesChange={(bodies) => update("customBodies", bodies)}
                 onProviderOverwriteChange={(overwrite) => update("providerOverwrite", overwrite)}
@@ -485,23 +499,42 @@ function BasicTab({
 }
 
 interface AdvancedTabProps {
+  isChat: boolean;
+  systemPrompt: string;
   headers: CustomHeader[];
   bodies: CustomBody[];
   providerOverwrite: ProviderOverwrite | null | undefined;
+  onSystemPromptChange: (value: string) => void;
   onHeadersChange: (headers: CustomHeader[]) => void;
   onBodiesChange: (bodies: CustomBody[]) => void;
   onProviderOverwriteChange: (overwrite: ProviderOverwrite | null) => void;
 }
 
 function AdvancedTab({
+  isChat,
+  systemPrompt,
   headers,
   bodies,
   providerOverwrite,
+  onSystemPromptChange,
   onHeadersChange,
   onBodiesChange,
   onProviderOverwriteChange,
 }: AdvancedTabProps) {
   const { t } = useTranslation("settings");
+  const promptFileInputRef = React.useRef<HTMLInputElement | null>(null);
+  const handlePromptFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const content = await file.text();
+      onSystemPromptChange(content);
+      toast.success(t("model_edit.import_system_prompt_ok", { name: file.name }));
+    } catch {
+      toast.error(t("model_edit.import_system_prompt_failed"));
+    }
+  };
   const updateHeader = (index: number, patch: Partial<CustomHeader>) => {
     onHeadersChange(headers.map((header, i) => (i === index ? { ...header, ...patch } : header)));
   };
@@ -524,6 +557,56 @@ function AdvancedTab({
 
   return (
     <div className="space-y-5 py-3">
+      {isChat ? (
+        <section className="space-y-2">
+          <input
+            ref={promptFileInputRef}
+            type="file"
+            accept=".txt,.md,.markdown,.prompt,.json,.yaml,.yml,text/*"
+            className="hidden"
+            onChange={(event) => {
+              void handlePromptFileChange(event);
+            }}
+          />
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <div className="text-sm font-medium">{t("model_edit.system_prompt")}</div>
+              <div className="text-xs text-muted-foreground">
+                {t("model_edit.system_prompt_hint")}
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => promptFileInputRef.current?.click()}
+              >
+                <FileUp className="size-4" />
+                {t("model_edit.import_system_prompt")}
+              </Button>
+              {systemPrompt.trim() ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onSystemPromptChange("")}
+                >
+                  <Trash2 className="size-4" />
+                  {t("model_edit.clear_system_prompt")}
+                </Button>
+              ) : null}
+            </div>
+          </div>
+          <Textarea
+            value={systemPrompt}
+            onChange={(event) => onSystemPromptChange(event.target.value)}
+            placeholder={t("model_edit.system_prompt_placeholder")}
+            rows={4}
+            className="min-h-24 resize-y text-sm"
+          />
+        </section>
+      ) : null}
       <ProviderOverwriteSection
         overwrite={providerOverwrite ?? null}
         onChange={onProviderOverwriteChange}

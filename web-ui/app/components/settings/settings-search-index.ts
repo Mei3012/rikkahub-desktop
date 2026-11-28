@@ -104,6 +104,8 @@ const ROW_ENTRIES: readonly SettingsSearchEntry[] = [
   // 通用
   row("general/profile", "general.avatar"),
   row("general/profile", "general.nickname", { keywords: "nickname" }),
+  row("general/app", "general.language_title", { keywords: "language" }),
+  row("general/app", "general.language", { keywords: "language" }),
   row("general/app", "general.display_title"),
   row("general/app", "general.opt.show_user_avatar"),
   row("general/app", "general.opt.show_model_name"),

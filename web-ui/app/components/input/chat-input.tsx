@@ -13,6 +13,7 @@ import { ExtensionPickerButton } from "~/components/input/extension-picker";
 import { CommandHighlightOverlay, SlashCommandMenu, TEXTAREA_METRICS, slashOptionId } from "~/components/input/slash-command-menu";
 import { WorkspacePermissionPicker } from "~/components/input/workspace-permission-picker";
 import { WorkspaceFilesButton } from "~/components/input/workspace-files-button";
+import { ContainerPlusMenu } from "~/components/workspace/container-plus-menu";
 import { useSlashCommand } from "~/hooks/use-slash-command";
 import type { ComposerPicker, ComposerPickerRequest, SlashCommandComposer } from "~/lib/client-commands";
 import { parseSlashCommand, type SlashCommandDto } from "~/lib/slash-commands";
@@ -1071,6 +1072,7 @@ function ChatInputInner({
                 disabled={!canSwitchModel}
                 openRequest={pickerRequest}
               />
+              <ContainerPlusMenu />
               <WorkspaceFilesButton />
               <WorkspacePermissionPicker />
             </div>

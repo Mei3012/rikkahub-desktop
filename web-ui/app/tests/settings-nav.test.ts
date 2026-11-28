@@ -2,6 +2,7 @@
 import { describe, expect, test } from "bun:test";
 
 import enSettings from "~/locales/en-US/settings.json";
+import viSettings from "~/locales/vi-VN/settings.json";
 import zhSettings from "~/locales/zh-CN/settings.json";
 import {
   SETTINGS_NAV,
@@ -104,6 +105,7 @@ describe("导航文案", () => {
   for (const [locale, bundle] of [
     ["zh-CN", zhSettings],
     ["en-US", enSettings],
+    ["vi-VN", viSettings],
   ] as const) {
     test(`${locale} 覆盖全部一级与二级标签`, () => {
       const missing = labelKeys.filter((key) => typeof lookup(bundle, key) !== "string");

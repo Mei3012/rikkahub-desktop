@@ -1,0 +1,199 @@
+{
+  "commands": {
+    "menu_label": "Lệnh gạch chéo",
+    "group_app": "Chung",
+    "group_engine": "Động cơ",
+    "compact": {
+      "description": "Nén ngữ cảnh cuộc trò chuyện",
+      "argument_hint": "[hướng dẫn]"
+    },
+    "new": {
+      "description": "Bắt đầu cuộc trò chuyện mới"
+    },
+    "fork": {
+      "description": "Tạo nhánh từ phản hồi mới nhất"
+    },
+    "name": {
+      "description": "Sửa tiêu đề cuộc trò chuyện"
+    },
+    "model": {
+      "description": "Chuyển mô hình"
+    },
+    "thinking": {
+      "description": "Điều chỉnh mức độ suy luận"
+    },
+    "mcp": {
+      "description": "Chọn máy chủ MCP cho cuộc trò chuyện này"
+    },
+    "skill": {
+      "description": "Chọn kỹ năng cho cuộc trò chuyện này"
+    },
+    "settings": {
+      "description": "Mở cài đặt"
+    }
+  },
+  "reasoning": {
+    "title": "Suy luận",
+    "description": "Cấu hình mức độ và ngân sách suy luận cho trợ lý hiện tại",
+    "update_failed": "Cập nhật ngân sách suy luận thất bại",
+    "custom_budget": "Ngân sách suy luận tùy chỉnh",
+    "custom_budget_placeholder": "Nhập số token ngân sách",
+    "invalid_integer": "Vui lòng nhập một số nguyên hợp lệ",
+    "apply": "Áp dụng",
+    "examples": "Ví dụ: 0 (tắt), -1 (tự động), 1024, 16000, 32000",
+    "presets": {
+      "off": {
+        "label": "Tắt",
+        "description": "Tắt suy luận và trả lời trực tiếp."
+      },
+      "auto": {
+        "label": "Tự động",
+        "description": "Để mô hình tự quyết định mức độ suy luận."
+      },
+      "low": {
+        "label": "Nhẹ",
+        "description": "Sử dụng ít suy luận để trả lời."
+      },
+      "medium": {
+        "label": "Trung bình",
+        "description": "Sử dụng mức suy luận vừa phải để trả lời."
+      },
+      "high": {
+        "label": "Cao",
+        "description": "Sử dụng suy luận chuyên sâu để trả lời."
+      },
+      "xhigh": {
+        "label": "Rất cao",
+        "description": "Sử dụng ngân sách suy luận siêu cao để trả lời."
+      },
+      "max": {
+        "label": "Tối đa",
+        "description": "Sử dụng mức suy luận tối đa để trả lời."
+      }
+    }
+  },
+  "model_list": {
+    "ability_tool": "Công cụ",
+    "ability_reasoning": "Suy luận",
+    "select_model": "Chọn mô hình",
+    "switch_model_failed": "Chuyển mô hình thất bại",
+    "update_favorites_failed": "Cập nhật mục yêu thích thất bại",
+    "title": "Chọn mô hình",
+    "description": "Chuyển mô hình trò chuyện được trợ lý này sử dụng",
+    "search_placeholder": "Tìm kiếm mô hình",
+    "empty": "Không có mô hình khả dụng",
+    "favorites": "Yêu thích"
+  },
+  "search": {
+    "default_service_label": "Tìm kiếm",
+    "update_search_failed": "Cập nhật tìm kiếm web thất bại",
+    "switch_service_failed": "Chuyển công cụ tìm kiếm thất bại",
+    "update_builtin_failed": "Cập nhật tìm kiếm tích hợp thất bại",
+    "title": "Tìm kiếm web",
+    "description": "Cấu hình tìm kiếm web và các công cụ tìm kiếm",
+    "builtin_title": "Tìm kiếm tích hợp của mô hình",
+    "builtin_desc": "Sử dụng khả năng tìm kiếm gốc của mô hình",
+    "web_title": "Tìm kiếm web",
+    "status_enabled": "Đã bật",
+    "status_disabled": "Đã tắt",
+    "unknown": "Không rõ",
+    "empty": "Không có công cụ tìm kiếm khả dụng",
+    "builtin_notice": "Tìm kiếm tích hợp của mô hình đang bật. Cài đặt công cụ tìm kiếm của ứng dụng sẽ không có hiệu lực.",
+    "empty_hint": "Không có công cụ tìm kiếm khả dụng. Vào Cài đặt → Mạng → Công cụ tìm kiếm, nhập khóa API và kiểm tra thành công."
+  },
+  "chat": {
+    "attachment_image": "Hình ảnh",
+    "attachment_video": "Video",
+    "attachment_audio": "Âm thanh",
+    "attachment_file": "Tệp đính kèm",
+    "quick_message_default_title": "Tin nhắn nhanh",
+    "upload_failed": "Tải lên thất bại",
+    "send_failed": "Gửi thất bại",
+    "drop_to_upload": "Thả tệp vào đây để tải lên",
+    "drop_anywhere_to_upload": "Thả ra để tải lên cuộc trò chuyện hiện tại",
+    "editing_tip": "Đang sửa tin nhắn, khi gửi sẽ tạo một nhánh mới",
+    "cancel_edit": "Hủy sửa",
+    "delete_attachment_failed": "Xóa tệp đính kèm thất bại",
+    "upload_image": "Tải lên hình ảnh",
+    "upload_document": "Tải lên tài liệu",
+    "export_conversation": "Xuất hội thoại ra Markdown",
+    "export_conversation_with_reasoning": "Xuất hội thoại ra Markdown (kèm suy luận)",
+    "unsupported_file_skipped": "Đã bỏ qua {{count}} tệp do định dạng không được hỗ trợ",
+    "placeholder_ready": "Nhập tin nhắn...",
+    "placeholder_not_ready": "Vui lòng chọn một cuộc trò chuyện trước",
+    "send_hint_enter": "Nhấn Enter để gửi, Shift + Enter để xuống dòng",
+    "send_hint_newline": "Nhấn Shift + Enter để gửi, Enter để xuống dòng",
+    "long_text_as_file": "Văn bản dài đã được chuyển thành tệp đính kèm",
+    "uploading_progress": "Đang tải lên {{percent}}%",
+    "parsing_progress": "Đang phân tích trang {{done}}/{{total}}",
+    "parsing": "Đang phân tích",
+    "parsing_send_blocked": "Tệp đính kèm đang được phân tích — bạn có thể gửi sau khi hoàn tất",
+    "extraction_failed": "Phân tích thất bại: không thể đính kèm văn bản của tệp này khi gửi",
+    "extraction_empty": "Không trích xuất được văn bản (tệp ảnh quét hoặc không được hỗ trợ)",
+    "stop_generating": "Dừng tạo",
+    "queue_send": "Đưa vào hàng đợi (không ngắt phản hồi hiện tại)",
+    "command_queue_blocked": "Lệnh sẽ khả dụng sau khi phản hồi hiện tại hoàn tất"
+  },
+  "queue": {
+    "held_failed": "Phản hồi gần nhất thất bại; tin nhắn trong hàng đợi đang tạm dừng",
+    "held_interrupted": "Đã dừng tạo; tin nhắn trong hàng đợi chưa được gửi",
+    "resume": "Tiếp tục",
+    "edit": "Sửa",
+    "remove": "Bỏ",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "empty_message": "Tin nhắn không được để trống",
+    "attachment": "tệp đính kèm"
+  },
+  "resize_handle": "Kéo để thay đổi kích thước ô nhập liệu",
+  "compress_history": "Nén lịch sử cuộc trò chuyện",
+  "optimize": {
+    "title": "Tối ưu prompt",
+    "slow_hint": "Mô hình tối ưu đang phản hồi chậm, vui lòng đợi…",
+    "empty_result": "Bộ tối ưu không trả về kết quả. Hãy thử lại hoặc đổi mô hình tối ưu.",
+    "success": "Đã tối ưu prompt",
+    "timeout": "Tối ưu quá thời gian chờ. Hãy thử lại sau hoặc kiểm tra mô hình tối ưu.",
+    "failed": "Tối ưu prompt thất bại",
+    "undo": "Hoàn tác",
+    "undo_title": "Hoàn tác lần tối ưu này và khôi phục văn bản gốc"
+  },
+  "asr": {
+    "not_configured": "Vui lòng cấu hình và chọn dịch vụ nhận dạng giọng nói (ASR) trong Cài đặt trước",
+    "failed": "Nhận dạng giọng nói thất bại",
+    "connect_failed": "Kết nối nhận dạng giọng nói thất bại",
+    "mic_denied": "Không thể truy cập micro",
+    "start": "Nhập bằng giọng nói",
+    "stop": "Dừng nhập giọng nói",
+    "insecure_context": "Nhập giọng nói yêu cầu HTTPS hoặc localhost (trình duyệt tắt micro trong ngữ cảnh không bảo mật này)."
+  },
+  "voice": {
+    "start": "Chế độ thoại",
+    "title": "Chế độ thoại",
+    "end": "Kết thúc",
+    "retry": "Thử lại",
+    "connecting": "Đang kết nối…",
+    "listening": "Đang nghe; tin nhắn sẽ được gửi khi bạn nói xong",
+    "transcribing": "Đang hoàn tất chuyển giọng nói thành văn bản…",
+    "speaking": "Đang đọc phản hồi; sẽ tiếp tục nghe sau khi đọc xong",
+    "error_title": "Chế độ thoại đã tạm dừng",
+    "not_configured": "Vui lòng chọn dịch vụ giọng nói hỗ trợ thời gian thực trong Cài đặt trước",
+    "mic_denied": "Không thể truy cập micro; hãy kiểm tra quyền hệ thống",
+    "connect_failed": "Kết nối nhận dạng giọng nói thất bại"
+  },
+  "workspace_permission": {
+    "title": "Quyền không gian làm việc",
+    "confirm_each": "Hỏi trước khi duyệt",
+    "confirm_each_hint": "Luôn hỏi trước mọi thao tác công cụ",
+    "balanced": "Quyền mặc định",
+    "balanced_hint": "Chỉ hỏi đối với các thao tác có khả năng rủi ro",
+    "full_access": "Toàn quyền truy cập",
+    "full_access_hint": "Truy cập không giới hạn tới các tệp trên máy tính này",
+    "save_failed": "Lưu thiết lập quyền thất bại"
+  },
+  "integrations": {
+    "title": "Tiện ích mở rộng",
+    "description": "Các công tắc này chỉ áp dụng cho cuộc trò chuyện hiện tại. Mặc định cho cuộc trò chuyện mới được thiết lập trong \"Quản lý tiện ích mở rộng\" của trợ lý.",
+    "update_failed": "Cập nhật tiện ích mở rộng của cuộc trò chuyện thất bại",
+    "manage": "Cài đặt"
+  }
+}

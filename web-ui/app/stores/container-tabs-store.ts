@@ -103,9 +103,34 @@ interface ContainerTabsState {
   forgetConversation: (conversationId: string) => void;
   /** 工作区被删除后清理其容器标签与二层状态。 */
   pruneWorkspaces: (validWorkspaceIds: ReadonlySet<string>) => void;
+  /** 默认回落容器(加载到默认工作区后设为默认工作区 ID,否则回落到 CHAT_CONTAINER)。 */
+  defaultContainer: ContainerKey;
+  setDefaultContainer: (key: ContainerKey) => void;
+  /** 启动首帧仅含默认 CHAT_CONTAINER 时,无感替换为默认工作区。 */
+  replaceDefaultWithWorkspace: (workspaceId: string) => void;
 }
 
 const STORAGE_KEY = "rikkahub.container-tabs.v2";
+const EXPLICIT_CHAT_KEY = "rikkahub.chat-mode-explicit";
+
+export function isExplicitChatMode(): boolean {
+  if (typeof localStorage === "undefined") return false;
+  try {
+    return localStorage.getItem(EXPLICIT_CHAT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markExplicitChatMode(explicit: boolean): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    if (explicit) localStorage.setItem(EXPLICIT_CHAT_KEY, "1");
+    else localStorage.removeItem(EXPLICIT_CHAT_KEY);
+  } catch {
+    /* 隐私模式:忽略 */
+  }
+}
 
 interface PersistedShape {
   openTabs: ContainerKey[];
@@ -402,6 +427,24 @@ function loadPersisted(): PersistedShape {
 
 export const useContainerTabsStore = create<ContainerTabsState>((set, get) => ({
   ...loadPersisted(),
+  defaultContainer: CHAT_CONTAINER,
+
+  setDefaultContainer: (key) =>
+    set((state) => (state.defaultContainer === key ? state : { defaultContainer: key })),
+
+  replaceDefaultWithWorkspace: (workspaceId) =>
+    set((state) => {
+      const nextDefault = workspaceId;
+      if (state.openTabs.length === 1 && state.openTabs[0] === CHAT_CONTAINER) {
+        return {
+          defaultContainer: nextDefault,
+          openTabs: [workspaceId],
+          groups: [[workspaceId]],
+          activeTab: workspaceId,
+        };
+      }
+      return state.defaultContainer === nextDefault ? state : { defaultContainer: nextDefault };
+    }),
 
   activateContainer: (key) =>
     set((state) => {
@@ -422,10 +465,11 @@ export const useContainerTabsStore = create<ContainerTabsState>((set, get) => ({
       );
       const openTabs = flattenOpenTabs(removal.groups, ghosts);
       if (openTabs.length === 0) {
+        const fallback = state.defaultContainer;
         return {
-          openTabs: [CHAT_CONTAINER],
-          groups: [[CHAT_CONTAINER]],
-          activeTab: CHAT_CONTAINER,
+          openTabs: [fallback],
+          groups: [[fallback]],
+          activeTab: fallback,
         };
       }
       // 焦点交接:关的是激活容器才需要;同组右邻 → 同组左邻 → 组空则下一组焦点/上一组
@@ -458,10 +502,11 @@ export const useContainerTabsStore = create<ContainerTabsState>((set, get) => ({
       const index = state.openTabs.indexOf(anchor);
       if (index < 0) return state;
       if (scope === "all") {
+        const fallback = state.defaultContainer;
         return {
-          openTabs: [CHAT_CONTAINER],
-          groups: [[CHAT_CONTAINER]],
-          activeTab: CHAT_CONTAINER,
+          openTabs: [fallback],
+          groups: [[fallback]],
+          activeTab: fallback,
         };
       }
       const anchorGroup = state.groups.findIndex((group) => group.includes(anchor));
@@ -481,10 +526,11 @@ export const useContainerTabsStore = create<ContainerTabsState>((set, get) => ({
       );
       const openTabs = flattenOpenTabs(groups, ghosts);
       if (openTabs.length === 0) {
+        const fallback = state.defaultContainer;
         return {
-          openTabs: [CHAT_CONTAINER],
-          groups: [[CHAT_CONTAINER]],
-          activeTab: CHAT_CONTAINER,
+          openTabs: [fallback],
+          groups: [[fallback]],
+          activeTab: fallback,
         };
       }
       const activeTab = openTabs.includes(state.activeTab) ? state.activeTab : anchor;
@@ -856,10 +902,11 @@ export const useContainerTabsStore = create<ContainerTabsState>((set, get) => ({
       );
       const openTabs = flattenOpenTabs(groups, ghosts);
       if (openTabs.length === 0) {
+        const fallback = keep(state.defaultContainer) ? state.defaultContainer : CHAT_CONTAINER;
         return {
-          openTabs: [CHAT_CONTAINER],
-          groups: [[CHAT_CONTAINER]],
-          activeTab: CHAT_CONTAINER,
+          openTabs: [fallback],
+          groups: [[fallback]],
+          activeTab: fallback,
           panes,
           focusedPane,
         };

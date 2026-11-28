@@ -41,12 +41,15 @@ import api from "~/services/api";
 import {
   CHAT_CONTAINER,
   MAX_PANES,
+  isExplicitChatMode,
   useContainerTabsStore,
   type ContainerKey,
 } from "~/stores/container-tabs-store";
 import { useTabDragStore } from "~/stores/tab-drag-store";
 import { useWorkspaceStore } from "~/stores/workspace-store";
 import type { WorkspaceDto } from "~/types";
+
+let ensureDefaultWorkspaceInflight: Promise<void> | null = null;
 
 // 一层容器标签栏(工作区 M2-1;前端重构A1 复刻参考项目浏览器式页签):
 // 本组焦点标签白底上圆角、与下方组内容面板连成一体;非焦点标签是画布上的 hover 胶囊。
@@ -127,13 +130,41 @@ export function ContainerTabBar({
     void refresh();
   }, [refresh]);
 
-  // 工作区被删除(本端或其他窗口)后清理指向它的标签,activeTab 回落由 store 保证。
+  // 工作区被删除(本端或其他窗口)后清理指向它的标签;同时确保存在默认工作区并设为默认入口。
   React.useEffect(() => {
     if (!loaded) return;
-    useContainerTabsStore
-      .getState()
-      .pruneWorkspaces(new Set(workspaces.map((workspace) => workspace.id)));
-  }, [loaded, workspaces]);
+    const validIds = new Set(workspaces.map((workspace) => workspace.id));
+    useContainerTabsStore.getState().pruneWorkspaces(validIds);
+
+    if (workspaces.length === 0) {
+      if (!ensureDefaultWorkspaceInflight) {
+        ensureDefaultWorkspaceInflight = api
+          .post<{ workspace: WorkspaceDto }>("workspaces", { type: "managed" })
+          .then(() => refresh())
+          .catch(() => {
+            /* 离线/后端重启窗口:下次刷新重试 */
+          })
+          .finally(() => {
+            ensureDefaultWorkspaceInflight = null;
+          });
+      }
+      return;
+    }
+
+    const defaultWorkspace =
+      workspaces.find((workspace) => workspace.type === "managed") ?? workspaces[0]!;
+    const store = useContainerTabsStore.getState();
+    store.setDefaultContainer(defaultWorkspace.id);
+    const onHomeRoute = typeof window === "undefined" || window.location.pathname === "/";
+    if (
+      onHomeRoute &&
+      !isExplicitChatMode() &&
+      store.openTabs.length === 1 &&
+      store.openTabs[0] === CHAT_CONTAINER
+    ) {
+      store.replaceDefaultWithWorkspace(defaultWorkspace.id);
+    }
+  }, [loaded, refresh, workspaces]);
 
   // Ctrl+Tab / Ctrl+Shift+Tab 循环切换容器(方案 §4.1)。
   React.useEffect(() => {

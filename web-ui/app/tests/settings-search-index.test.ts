@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 
 import enSettings from "~/locales/en-US/settings.json";
+import viSettings from "~/locales/vi-VN/settings.json";
 import zhSettings from "~/locales/zh-CN/settings.json";
 import { SETTINGS_NAV, resolveSettingsSub, settingsSubItems } from "~/components/settings/settings-nav";
 import { SETTINGS_SEARCH_INDEX, searchSettings } from "~/components/settings/settings-search-index";
@@ -119,6 +120,7 @@ describe("索引条目合法", () => {
         if (!key) continue;
         expect(typeof lookup(zhSettings, key), `zh-CN 缺 ${key}`).toBe("string");
         expect(typeof lookup(enSettings, key), `en-US 缺 ${key}`).toBe("string");
+        expect(typeof lookup(viSettings, key), `vi-VN 缺 ${key}`).toBe("string");
       }
     }
   });

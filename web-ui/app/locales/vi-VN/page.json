@@ -1,0 +1,252 @@
+{
+  "conversations": {
+    "meta": {
+      "title": "RikkaHub Web",
+      "description": "Ứng dụng web RikkaHub"
+    },
+    "preview": {
+      "empty_message": "Tin nhắn trống",
+      "image": "[Hình ảnh]",
+      "video": "[Video]",
+      "audio": "[Âm thanh]",
+      "document": "[Tài liệu]",
+      "document_with_name": "[Tài liệu] {{name}}",
+      "thinking": "[Suy luận]",
+      "tool_call": "[Gọi công cụ]",
+      "tool_with_name": "[Công cụ] {{name}}"
+    },
+    "errors": {
+      "load_detail_failed": "Tải chi tiết cuộc trò chuyện thất bại"
+    },
+    "empty_state": {
+      "select_title": "Chọn một cuộc trò chuyện",
+      "select_description": "Chọn một cuộc trò chuyện từ thanh bên để xem tin nhắn",
+      "loading_title": "Đang tải...",
+      "loading_description": "Đang tải chi tiết cuộc trò chuyện",
+      "error_title": "Tải thất bại",
+      "no_message_title": "Chưa có tin nhắn nào",
+      "no_message_description": "Cuộc trò chuyện này chưa có tin nhắn nào"
+    },
+    "welcome_prompt": "Tôi có thể giúp gì cho bạn?",
+    "share": {
+      "cancel": "Hủy chọn",
+      "select_all": "Chọn tất cả / Bỏ chọn",
+      "confirm": "Xuất mục đã chọn"
+    },
+    "user": {
+      "default_name": "Người dùng"
+    },
+    "header": {
+      "select_conversation": "Chọn một cuộc trò chuyện",
+      "cache_hit_rate": "Tỉ lệ trúng bộ đệm: {{rate}}%"
+    },
+    "custom_prompt": {
+      "button": "System Prompt của cuộc trò chuyện",
+      "button_active": "System Prompt của cuộc trò chuyện ✎",
+      "placeholder": "Ghi đè system prompt cho cuộc trò chuyện này",
+      "clear": "Xóa",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "saved": "Đã lưu system prompt của cuộc trò chuyện",
+      "edit_aria": "Chỉnh sửa system prompt của cuộc trò chuyện",
+      "dialog_title": "System Prompt của cuộc trò chuyện",
+      "dialog_description": "Chỉ áp dụng cho cuộc trò chuyện này. Nếu để trống, sẽ dùng system prompt mặc định của trợ lý.",
+      "dialog_placeholder": "Nhập system prompt ghi đè cho cuộc trò chuyện này tại đây"
+    },
+    "theme_toggle": {
+      "to_light": "Chuyển sang chế độ sáng",
+      "to_dark": "Chuyển sang chế độ tối"
+    },
+    "compaction_divider": "Đã nén ngữ cảnh",
+    "compress": {
+      "busy": "Đang có tiến trình nén khác, vui lòng đợi",
+      "error": {
+        "compact_context_too_short": "Cuộc trò chuyện còn ngắn; chưa cần nén",
+        "compact_already_compacted": "Vừa mới nén; chưa có nội dung mới để nén",
+        "compress_in_progress": "Đang có tiến trình nén khác, vui lòng đợi"
+      },
+      "dialog_title": "Nén lịch sử cuộc trò chuyện",
+      "dialog_description": "Sử dụng mô hình nén ngữ cảnh trong Mô hình theo ngữ cảnh để tóm tắt các tin nhắn cũ trong khi giữ lại các tin nhắn gần đây.",
+      "workspace_description": "Nén bộ nhớ làm việc của động cơ không gian làm việc: mô hình trò chuyện hiện tại sẽ tóm tắt lịch sử thực thi trước đó. Lịch sử tin nhắn hiển thị trên giao diện vẫn giữ nguyên, và lượt tạo tiếp theo sẽ dùng ngữ cảnh đã nén.",
+      "target_tokens": "Số token mục tiêu",
+      "keep_recent": "Giữ tin nhắn gần đây",
+      "additional_prompt": "Yêu cầu bổ sung",
+      "additional_placeholder": "Tùy chọn, ví dụ: giữ nguyên quan hệ nhân vật, thông số quan trọng và danh sách việc cần làm",
+      "cancel": "Hủy",
+      "start": "Bắt đầu nén",
+      "success": "Đã nén lịch sử cuộc trò chuyện",
+      "workspace_success": "Đã nén bộ nhớ làm việc của động cơ",
+      "aborted": "Đã dừng nén — ngữ cảnh của bạn không thay đổi",
+      "failed": "Nén thất bại"
+    },
+    "engine_status": {
+      "compacting": "Đang nén ngữ cảnh",
+      "compacting_auto": "Ngữ cảnh sắp đạt giới hạn, đang tự động nén…",
+      "compacting_progress": "Đang nén ngữ cảnh ({{current}}/{{total}})",
+      "retrying": "Lỗi máy chủ nguồn, đang tự động thử lại ({{attempt}}/{{max}})…",
+      "unresponsive": "Động cơ không phản hồi, đang chờ khôi phục…",
+      "elapsed_seconds": "Đã trôi qua {{seconds}} giây",
+      "elapsed_minutes": "Đã trôi qua {{minutes}} phút {{seconds}} giây",
+      "interrupt": "Ngắt (Esc)"
+    },
+    "awaiting_approval": {
+      "status": "Đang chờ phê duyệt",
+      "elapsed_seconds": "Đã chờ {{seconds}} giây",
+      "elapsed_minutes": "Đã chờ {{minutes}} phút {{seconds}} giây",
+      "notification_title": "AI đang chờ bạn phê duyệt",
+      "notification_body": "\"{{summary}}\" đang chờ bạn phê duyệt",
+      "plugin_status": "Plugin {{plugin}} đang chờ bạn trả lời",
+      "plugin_status_unknown": "Một plugin đang chờ bạn trả lời",
+      "plugin_notification_body": "\"{{summary}}\" cần bạn trả lời"
+    },
+    "plugin_dialog": {
+      "cancel": "Hủy",
+      "yes": "Có",
+      "no": "Không",
+      "submit": "Gửi",
+      "send_failed": "Không thể gửi câu trả lời. Vui lòng thử lại.",
+      "save": "Lưu",
+      "save_hint": "{{shortcut}} để lưu · Esc để hủy",
+      "queued": "Còn {{count}} mục"
+    },
+    "translate": {
+      "dialog_title": "Chọn ngôn ngữ dịch",
+      "dialog_description": "Bản dịch được lưu bên dưới phản hồi hiện tại và không đưa vào ngữ cảnh của lượt trò chuyện tiếp theo.",
+      "cancel": "Hủy",
+      "confirm": "Dịch",
+      "failed": "Dịch thất bại",
+      "lang": {
+        "zh-CN": "Tiếng Trung (Giản thể)",
+        "zh-TW": "Tiếng Trung (Phồn thể)",
+        "en-US": "Tiếng Anh",
+        "vi-VN": "Tiếng Việt",
+        "ja-JP": "Tiếng Nhật",
+        "ko-KR": "Tiếng Hàn",
+        "fr-FR": "Tiếng Pháp",
+        "de-DE": "Tiếng Đức",
+        "es-ES": "Tiếng Tây Ban Nha"
+      }
+    },
+    "optimize_context": {
+      "user": "Người dùng",
+      "assistant": "Trợ lý"
+    },
+    "scroll_to_bottom": "Cuộn xuống cuối",
+    "greeting": {
+      "morning": "Chào buổi sáng",
+      "noon": "Chào buổi trưa",
+      "afternoon": "Chào buổi chiều",
+      "evening": "Chào buổi tối",
+      "night": "Thức khuya thế"
+    },
+    "greeting_line": "{{greeting}} — tôi có thể giúp gì cho bạn?",
+    "commands": {
+      "fork_nothing": "Chưa có phản hồi nào để tạo nhánh",
+      "compact_nothing": "Chưa có tin nhắn nào để nén",
+      "needs_conversation": "{{command}} hoạt động bên trong một cuộc trò chuyện: hãy gửi một tin nhắn trước",
+      "busy": "Cuộc trò chuyện đang tạo phản hồi hoặc đang nén; hãy chạy lệnh sau khi hoàn tất",
+      "aborted": "Đã dừng {{command}}",
+      "failed": "{{command}} thất bại: {{error}}"
+    }
+  },
+  "workspace": {
+    "tabs": {
+      "chat": "Trò chuyện",
+      "close": "Đóng thẻ",
+      "missing": "Không gian làm việc đã xóa",
+      "untitled": "Trò chuyện mới",
+      "new_container": "Không gian mới",
+      "open_workspace": "Không gian làm việc",
+      "open_workspace_hint": "Tạo hoặc mở thư mục làm việc để AI đọc/ghi tệp và chạy lệnh",
+      "new_conversation": "Trò chuyện mới",
+      "ctx_rename": "Đổi tên",
+      "ctx_close": "Đóng",
+      "ctx_close_others": "Đóng các thẻ khác",
+      "ctx_close_right": "Đóng các thẻ bên phải",
+      "ctx_close_all": "Đóng tất cả",
+      "rename_title": "Đổi tên cuộc trò chuyện",
+      "rename_placeholder": "Nhập tiêu đề mới…",
+      "rename_failed": "Đổi tên thất bại",
+      "cache_hit_rate": "Tỉ lệ trúng bộ đệm phiên: {{rate}}%",
+      "unsplit": "Tách khỏi chế độ chia đôi",
+      "ctx_split_left": "Chia sang trái",
+      "ctx_split_right": "Chia sang phải",
+      "ctx_unsplit": "Tách khỏi chế độ chia đôi",
+      "split_full": "Tối đa {{max}} cột song song — hãy đóng bớt một cột trước",
+      "drop_hint_split": "Mở cột mới tại đây",
+      "drop_hint_merge": "Chuyển vào cột này"
+    },
+    "create": {
+      "managed": "Không gian làm việc mặc định",
+      "managed_hint": "Do ứng dụng quản lý, sẵn sàng sử dụng ngay",
+      "folder": "Mở thư mục có sẵn",
+      "folder_hint": "AI sẽ thao tác trên thư mục này; cần bạn tin cậy",
+      "chat": "Chế độ trò chuyện",
+      "chat_hint": "Chỉ trò chuyện, không bao giờ chạm vào tệp",
+      "failed": "Tạo không gian làm việc thất bại",
+      "folder_dialog_desc": "Chọn một thư mục thực tế làm thư mục gốc cho không gian làm việc. Sau khi bạn cấp quyền tin cậy, AI có thể đọc, ghi và chạy lệnh trong đó.",
+      "folder_path_placeholder": "Nhập hoặc chọn đường dẫn thư mục…",
+      "browse": "Duyệt…",
+      "cancel": "Hủy",
+      "confirm": "Tạo",
+      "pick_failed": "Mở hộp thoại chọn thư mục thất bại"
+    },
+    "trust": {
+      "title": "Tin cậy thư mục này?",
+      "description": "Sau khi cấp quyền, AI sẽ có các khả năng sau (có thể thu hồi bất kỳ lúc nào trong Cài đặt):",
+      "point_rw": "Đọc và chỉnh sửa toàn bộ tệp bên trong thư mục này",
+      "point_shell": "Chạy lệnh shell trong thư mục này (lệnh có thể truy cập phạm vi bên ngoài)",
+      "point_revoke": "Theo mặc định, các lệnh nguy hiểm và thao tác ghi ngoài không gian làm việc đều cần bạn phê duyệt; có thể điều chỉnh quyền bất cứ lúc nào",
+      "decline": "Để sau",
+      "confirm": "Tin cậy và tiếp tục",
+      "failed": "Thao tác thất bại"
+    },
+    "empty": {
+      "managed_intro": "Các tệp ở đây được bạn và AI cùng duy trì — hãy để AI đọc, ghi và chạy lệnh để biến ý tưởng thành kết quả",
+      "folder_intro": "AI có thể đọc, ghi và chạy lệnh trong thư mục này. Hãy bắt đầu bằng một câu yêu cầu",
+      "example_1": "Xem qua thư mục này và tóm tắt cấu trúc tổng quan cho tôi",
+      "example_2": "Tạo tệp TODO.md và chia các việc sắp tới của tôi thành danh sách kiểm tra",
+      "example_3": "Sắp xếp nội dung tôi dán tiếp theo thành ghi chú và lưu thành tệp",
+      "missing_title": "Không tìm thấy thư mục dự án",
+      "missing_desc": "Thư mục gắn với không gian làm việc này không còn tồn tại hoặc đã bị di chuyển. AI chưa thể đọc hoặc ghi tệp cho đến khi bạn liên kết lại thư mục (các cuộc trò chuyện vẫn được giữ nguyên).",
+      "missing_rebind": "Liên kết lại thư mục"
+    },
+    "menu": {
+      "existing": "Không gian làm việc",
+      "rename": "Đổi tên",
+      "delete": "Xóa",
+      "rename_title": "Đổi tên không gian làm việc",
+      "rename_placeholder": "Nhập tên mới…",
+      "rename_confirm": "Lưu",
+      "rename_failed": "Đổi tên không gian làm việc thất bại",
+      "delete_confirm_title": "Xóa không gian làm việc \"{{name}}\"?",
+      "delete_confirm_desc": "Chỉ xóa bản ghi không gian làm việc và các cuộc trò chuyện; tệp trên ổ đĩa không bị ảnh hưởng.",
+      "delete_failed": "Xóa không gian làm việc thất bại",
+      "reveal": "Hiển thị trong File Explorer",
+      "reveal_failed": "Mở trình quản lý tệp thất bại",
+      "edit_title": "Chỉnh sửa không gian làm việc",
+      "name_label": "Tên không gian làm việc",
+      "path_label": "Đường dẫn",
+      "missing_badge": "Thiếu thư mục",
+      "missing_hint": "Không tìm thấy thư mục này. Hãy liên kết tới một thư mục mới (cần xác nhận tin cậy lại sau khi liên kết)",
+      "rebind": "Liên kết lại",
+      "rebind_failed": "Liên kết lại không gian làm việc thất bại",
+      "rebind_notice": "Đường dẫn đã thay đổi — cần xác nhận tin cậy lại sau khi lưu"
+    },
+    "shell": {
+      "title": "Không tìm thấy shell bash khả dụng",
+      "desc": "Terminal tích hợp đang được chuẩn bị ở chế độ nền — hãy kiểm tra lại sau giây lát, hoặc trỏ tới bash của riêng bạn trong Cài đặt. Trong lúc đó, AI sẽ dùng tạm các công cụ chỉ đọc tích hợp grep / find / ls.",
+      "set_path": "Đặt đường dẫn bash",
+      "install": "Tải Git for Windows",
+      "recheck": "Kiểm tra lại",
+      "recheck_ok": "Đã phát hiện Bash — các cuộc trò chuyện nay có đầy đủ bộ công cụ",
+      "recheck_fail": "Vẫn chưa thấy bash khả dụng — hãy thử lại sau giây lát (terminal tích hợp đang được chuẩn bị), hoặc đặt đường dẫn bash trong Cài đặt"
+    }
+  },
+  "window_controls": {
+    "minimize": "Thu nhỏ",
+    "maximize": "Phóng to",
+    "restore": "Khôi phục",
+    "close": "Đóng"
+  }
+}

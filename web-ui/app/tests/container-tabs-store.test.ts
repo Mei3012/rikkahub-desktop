@@ -16,6 +16,7 @@ import {
 
 function reset() {
   useContainerTabsStore.setState({
+    defaultContainer: CHAT_CONTAINER,
     openTabs: [CHAT_CONTAINER],
     groups: [[CHAT_CONTAINER]],
     activeTab: CHAT_CONTAINER,
@@ -34,6 +35,19 @@ describe("容器标签", () => {
     expect(store().openTabs).toEqual([CHAT_CONTAINER]);
     expect(store().groups).toEqual([[CHAT_CONTAINER]]);
     expect(store().activeTab).toBe(CHAT_CONTAINER);
+  });
+
+  test("replaceDefaultWithWorkspace 把首启默认容器切换为默认工作区,且关闭最后一个标签时回落默认工作区", () => {
+    store().replaceDefaultWithWorkspace("ws-default");
+    expect(store().openTabs).toEqual(["ws-default"]);
+    expect(store().groups).toEqual([["ws-default"]]);
+    expect(store().activeTab).toBe("ws-default");
+
+    store().openContainer("ws-other");
+    store().closeContainer("ws-default");
+    store().closeContainer("ws-other");
+    expect(store().openTabs).toEqual(["ws-default"]);
+    expect(store().activeTab).toBe("ws-default");
   });
 
   test("openContainer 幂等打开并激活;新容器追加进焦点组", () => {

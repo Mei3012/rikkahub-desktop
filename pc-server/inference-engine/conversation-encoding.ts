@@ -74,8 +74,13 @@ export function buildGoogleRequestBody(messagesForApi: ApiMessage[], modelItem: 
 //
 // 本函数现在只做"选路 + system 装配 + 空占位剔除",消息加工(模板/提醒/注入/截断)
 // 全部委托 message-enrichment.enrichMessages——pi 工作区引擎吃同一份裁决。
-function conversationTransformedMessages(conversation: Conversation, assistant: Assistant) {
-  const picked = findModel(assistant.chatModelId ?? state.settings.chatModelId);
+function conversationTransformedMessages(
+  conversation: Conversation,
+  assistant: Assistant,
+  modelOverride?: Model,
+) {
+  const found = findModel(assistant.chatModelId ?? state.settings.chatModelId);
+  const picked = modelOverride ? { ...found, model: modelOverride } : found;
   // 1.5.0 跟进安卓 Migration_16_17:truncateIndex("清除上下文"分割线)机制废弃,
   // 上下文裁剪只剩两条正交机制——助手级 contextMessageLimit 切片 + 压缩对话历史。
   const visibleNodes = conversation.messages;
@@ -95,12 +100,16 @@ function conversationTransformedMessages(conversation: Conversation, assistant: 
     ? String(conversation.systemPrompt ?? "").trim()
     : "";
   const effectiveSystemPrompt = conversationSystemPrompt || assistant.systemPrompt.trim();
+  const modelSystemPrompt = String(picked.model.systemPrompt ?? "").trim();
   // 专题11-P1-2:system 各区块按“稳定→易变”排列。专题12 进一步把记忆/最近会话
   // 冻结为会话级快照(context-snapshots.ts)。P6 退役:原居首的工作区段已移除——
   // 工作区可用必走 pi 会话(agent 身份由 pi 系统提示词+appendSystemPrompt 承载)。
   const systemParts = [
     effectiveSystemPrompt
       ? renderTemplate(effectiveSystemPrompt, templateVariables("", "system", assistant, picked.model))
+      : "",
+    modelSystemPrompt
+      ? renderTemplate(modelSystemPrompt, templateVariables("", "system", assistant, picked.model))
       : "",
     buildSkillsContext(assistant),
     buildSearchContext(),
@@ -143,8 +152,9 @@ export function conversationMessagesForApi(
   // 控制是否把历史 assistant 消息的 reasoning_content 回传给上游。默认 true，
   // 与安卓 ChatCompletionsAPI.buildMessages 的默认值一致。
   includeHistoryReasoning: boolean = true,
+  modelOverride?: Model,
 ) {
-  const { messages: transformedMessages, picked } = conversationTransformedMessages(conversation, assistant);
+  const { messages: transformedMessages, picked } = conversationTransformedMessages(conversation, assistant, modelOverride);
 
   const items: ApiMessage[] = [];
   for (const selected of transformedMessages) {
@@ -191,8 +201,8 @@ export function conversationResponseApiInput(conversation: Conversation, assista
   return responseApiMessagesFromUiMessages(transformedMessages, picked.model, includeReasoningItems);
 }
 
-export function conversationResponseApiInstructions(conversation: Conversation, assistant: Assistant) {
-  const { messages: transformedMessages, picked } = conversationTransformedMessages(conversation, assistant);
+export function conversationResponseApiInstructions(conversation: Conversation, assistant: Assistant, modelOverride?: Model) {
+  const { messages: transformedMessages, picked } = conversationTransformedMessages(conversation, assistant, modelOverride);
   return transformedMessages
     .filter((item) => item.role === "SYSTEM")
     .map((item) =>

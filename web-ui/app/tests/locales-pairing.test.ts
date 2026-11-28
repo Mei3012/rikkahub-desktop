@@ -10,7 +10,7 @@ import { describe, expect, test } from "bun:test";
 
 const APP = join(import.meta.dir, "..");
 const NAMESPACES = ["common", "input", "markdown", "message", "page", "settings"] as const;
-const LANGUAGES = ["zh-CN", "en-US"] as const;
+const LANGUAGES = ["zh-CN", "en-US", "vi-VN"] as const;
 
 type Tree = { [key: string]: string | Tree };
 
@@ -49,15 +49,27 @@ function sourceFiles(): string[] {
   );
 }
 
-describe("zh-CN / en-US 成对", () => {
+describe("zh-CN / en-US / vi-VN 成对", () => {
   for (const ns of NAMESPACES) {
     test(`${ns}:键一一对应,插值变量相同,没有空串`, () => {
       const zh = flatten(resources["zh-CN"][ns]);
-      const en = flatten(resources["en-US"][ns]);
-      expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort());
-      const mismatched = Object.keys(zh).filter((key) => key in en && variables(zh[key]!).join() !== variables(en[key]!).join());
-      expect(mismatched).toEqual([]);
-      const empty = [...Object.entries(zh), ...Object.entries(en)].filter(([, value]) => !value.trim()).map(([key]) => key);
+      const zhKeys = Object.keys(zh).sort();
+      const empty = Object.entries(zh)
+        .filter(([, value]) => !value.trim())
+        .map(([key]) => `zh-CN:${key}`);
+      for (const lng of ["en-US", "vi-VN"] as const) {
+        const target = flatten(resources[lng][ns]);
+        expect(Object.keys(target).sort()).toEqual(zhKeys);
+        const mismatched = Object.keys(zh).filter(
+          (key) => key in target && variables(zh[key]!).join() !== variables(target[key]!).join(),
+        );
+        expect(mismatched).toEqual([]);
+        empty.push(
+          ...Object.entries(target)
+            .filter(([, value]) => !value.trim())
+            .map(([key]) => `${lng}:${key}`),
+        );
+      }
       expect(empty).toEqual([]);
     });
   }

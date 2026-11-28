@@ -74,7 +74,6 @@ import {
   useConversationSubscription,
 } from "~/stores/conversation-stream";
 import { WorkbenchHost } from "~/components/workbench/workbench-host";
-import { ContainerPlusMenu } from "~/components/workspace/container-plus-menu";
 import { ContainerTabBar } from "~/components/workspace/container-tab-bar";
 import { SidebarBrandRow } from "~/components/sidebar-brand";
 import { WindowControlsBar, windowDragRegionProps } from "~/components/window-controls";
@@ -229,6 +228,7 @@ const TRANSLATION_LANGUAGES = [
   { value: "zh-CN" },
   { value: "zh-TW" },
   { value: "en-US" },
+  { value: "vi-VN" },
   { value: "ja-JP" },
   { value: "ko-KR" },
   { value: "fr-FR" },
@@ -1454,7 +1454,11 @@ const ConversationPaneView = React.memo(function ConversationPaneView({
     null,
   );
   const [translationLanguage, setTranslationLanguage] = React.useState(() =>
-    i18n.language?.startsWith("zh") ? "zh-CN" : navigator.language || "en-US",
+    i18n.language?.startsWith("zh")
+      ? "zh-CN"
+      : i18n.language?.startsWith("vi")
+        ? "vi-VN"
+        : navigator.language || "en-US",
   );
   const [translatingMessage, setTranslatingMessage] = React.useState(false);
   const [systemPromptDialogOpen, setSystemPromptDialogOpen] = React.useState(false);
@@ -2905,7 +2909,6 @@ function ConversationsPageInner() {
                     group={groups[0] ?? [CHAT_CONTAINER]}
                     groupIndex={0}
                     ghostTabs={ghostTabs}
-                    headerTrailing={<ContainerPlusMenu />}
                   />
                 </div>
               </div>
@@ -3007,7 +3010,6 @@ function ConversationsPageInner() {
                               group={group}
                               groupIndex={groupIndex}
                               ghostTabs={group.includes(activeContainer) ? ghostTabs : []}
-                              headerTrailing={group.includes(activeContainer) ? <ContainerPlusMenu /> : null}
                             />
                           </div>
                         </div>

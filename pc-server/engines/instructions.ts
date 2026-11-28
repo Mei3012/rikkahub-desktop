@@ -27,17 +27,19 @@ import type { EngineInstructions } from "./contract";
 const MAX_SNAPSHOTS = 200;
 const personaSnapshots = new Map<string, string>();
 
-/** 生效人设原文:会话级 systemPrompt(助手允许时)优先,否则助手人设——
- *  与聊天引擎 conversationTransformedMessages 的 effectiveSystemPrompt 同一规则。 */
-function personaSource(conversation: Conversation, assistant: Assistant): string {
+/** 生效人设原文:会话级 systemPrompt(助手允许时)优先,否则助手人设;若当前模型配置了
+ *  每模型 systemPrompt,追加其后——与聊天引擎 conversationTransformedMessages 同一规则。 */
+function personaSource(conversation: Conversation, assistant: Assistant, model?: Model): string {
   const conversationPrompt = assistant.allowConversationSystemPrompt
     ? String(conversation.systemPrompt ?? "").trim()
     : "";
-  return conversationPrompt || assistant.systemPrompt.trim();
+  const basePrompt = conversationPrompt || assistant.systemPrompt.trim();
+  const modelPrompt = String(model?.systemPrompt ?? "").trim();
+  return [basePrompt, modelPrompt].filter(Boolean).join("\n\n");
 }
 
 function frozenPersona(conversation: Conversation, assistant: Assistant, model: Model): string {
-  const source = personaSource(conversation, assistant);
+  const source = personaSource(conversation, assistant, model);
   if (!source) return "";
   const key = `${conversation.id}|${assistant.id}|${Bun.hash(source).toString(16)}`;
   const hit = personaSnapshots.get(key);

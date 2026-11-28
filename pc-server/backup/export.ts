@@ -285,11 +285,20 @@ export function rewriteAvatarsInSettings(settings: any, mapping: Record<string, 
     if (Array.isArray(copy.providers)) {
       copy.providers = copy.providers.map((p: any) => {
         if (!isRecord(p)) return p;
-        const withCaching = p.type === "claude" && typeof p.promptCaching !== "boolean"
-          ? { ...p, promptCaching: claudePromptCachingEnabled(p) }
-          : p;
+        const models = Array.isArray(p.models)
+          ? p.models.map((m: any) => {
+              if (!isRecord(m) || !("systemPrompt" in m)) return m;
+              const { systemPrompt: _stripped, ...rest } = m;
+              return rest;
+            })
+          : p.models;
+        const withCaching: Record<string, any> = p.type === "claude" && typeof p.promptCaching !== "boolean"
+          ? { ...p, models, promptCaching: claudePromptCachingEnabled(p) }
+          : models !== p.models
+            ? { ...p, models }
+            : p;
         if (withCaching.authMode === undefined && withCaching.oauth === undefined) return withCaching;
-        const stripped = { ...withCaching };
+        const stripped: Record<string, any> = { ...withCaching };
         delete stripped.authMode;
         delete stripped.oauth;
         return stripped;

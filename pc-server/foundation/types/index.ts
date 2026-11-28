@@ -23,6 +23,8 @@ export interface Model {
   // 对齐安卓 Model.kt;web-ui 的 ProviderModel 是其 UI 视图形状。
   customHeaders?: JsonValue[];
   customBodies?: JsonValue[];
+  /** 每模型自定义系统提示词(PC-only,导出到 Android 时剥离):非空时追加在助手/会话人设之后。 */
+  systemPrompt?: string;
   /** 每模型供应商覆写:非空时请求构建期整体替换父 provider(见 model-providers findModel)。 */
   providerOverwrite?: Partial<Provider> | null;
   /** 手动“+”添加的模型(modelId 用户可编辑);获取列表得到的模型无此标记,前端锁定 id。 */

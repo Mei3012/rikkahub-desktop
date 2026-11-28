@@ -164,6 +164,20 @@ describe("P4 资源装配", () => {
     expect(open).not.toContain("assistant-persona");
   });
 
+  test("appendSystemPrompt 支持每模型自定义 systemPrompt(追加在助手/会话人设之后,可单独生效)", () => {
+    const base = fixture({ systemPrompt: "assistant-persona" });
+    const withModelPrompt = { ...fakeModel, systemPrompt: "model-specific-rule for {{model_name}}" };
+    const combined = buildAppendSystemPrompt(base.conversation, base.assistant, withModelPrompt).join("\n\n");
+    expect(combined).toContain("assistant-persona");
+    expect(combined).toContain("model-specific-rule for Fake");
+    expect(combined.indexOf("assistant-persona")).toBeLessThan(combined.indexOf("model-specific-rule for Fake"));
+
+    // 助手人设留空时,模型自定义 systemPrompt 仍能独立生效。
+    const emptyAssistant = fixture({ systemPrompt: "" });
+    const standalone = buildAppendSystemPrompt(emptyAssistant.conversation, emptyAssistant.assistant, withModelPrompt).join("\n\n");
+    expect(standalone).toContain("model-specific-rule for Fake");
+  });
+
   test("坏技能诊断经 loader 暴露(description 缺失,pi 拒绝加载)", async () => {
     makeSkill(skillsDir, "broken-skill", "name: broken-skill");
     const root = mkdtempSync(join(tmpdir(), "rkh-res-diag-"));

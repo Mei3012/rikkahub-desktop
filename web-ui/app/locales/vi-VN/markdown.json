@@ -1,0 +1,18 @@
+{
+  "code_block": {
+    "clipboard_not_available": "Bảng nhớ tạm không khả dụng",
+    "copy_code": "Sao chép mã",
+    "collapse_code": "Thu gọn khối mã",
+    "expand_code": "Mở rộng khối mã",
+    "preview": "Xem trước",
+    "source": "Mã nguồn",
+    "preview_loading": "Đang tải bản xem trước…",
+    "open_in_browser": "Mở trong trình duyệt",
+    "open_failed": "Mở thất bại",
+    "download_code": "Tải mã xuống",
+    "downloaded_toast": "Đã tải vào thư mục Tải xuống: {{name}}"
+  },
+  "table": {
+    "copy": "Sao chép bảng"
+  }
+}
